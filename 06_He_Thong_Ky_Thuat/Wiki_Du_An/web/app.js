@@ -34,24 +34,37 @@ function shell(r,body){
 function home(){return `<section class="home-hero"><div class="eyebrow">Khám phá · Học tập · Vận dụng</div><h1>Giáo dục AI<br>cho học sinh Tiểu học</h1><p>Tra cứu bài học theo từng khối lớp, khám phá các kỹ năng AI và kết nối với Yêu cầu cần đạt của chương trình.</p><div class="hero-actions"><a class="button primary" href="#chuong-trinh/1">Khám phá bài học ${icon('arrow')}</a><a class="button" href="#gioi-thieu">Giới thiệu chương trình ${icon('arrow')}</a></div><div class="hero-orbit" aria-hidden="true"><span>AI</span>${icon('book')}</div></section><div class="home-stats"><div><strong>5</strong><span>Khối lớp</span></div><div><strong>180</strong><span>Bài học</span></div><div><strong>46</strong><span>Kỹ năng AI</span></div><div><strong>123</strong><span>Yêu cầu cần đạt</span></div></div><section class="home-section"><div class="section-title"><div><h2>Bắt đầu từ khối lớp</h2><p>Mỗi khối gồm 36 bài học với nội dung và kỹ năng tương ứng.</p></div></div><div class="grade-grid">${data.grades.map(g=>`<a class="grade-card" href="#chuong-trinh/${g.id}"><span class="grade-number">${g.id}</span><h3>Lớp ${g.id}</h3><p>36 bài học</p><span class="grade-arrow">${icon('arrow')}</span></a>`).join('')}</div></section><section class="home-section"><div class="section-title"><div><h2>Kết nối nội dung chương trình</h2><p>Từ yêu cầu cần đạt đến kỹ năng và bài học cụ thể.</p></div></div><div class="intro-grid"><a href="#yccd/1"><span class="intro-icon">${icon('target')}</span><h3>Yêu cầu cần đạt</h3><p>Tra cứu theo lớp, mạch năng lực và chủ đề.</p><span class="text-action">Xem khung YCCĐ ${icon('arrow')}</span></a><a href="#ky-nang"><span class="intro-icon">${icon('layers')}</span><h3>Kỹ năng AI</h3><p>Khám phá 46 kỹ năng được tổ chức thành 6 nhóm.</p><span class="text-action">Xem các kỹ năng ${icon('arrow')}</span></a><a href="#chuong-trinh/1"><span class="intro-icon">${icon('book')}</span><h3>Bài học theo khối</h3><p>Mã bài, nội dung trọng tâm và học liệu của từng bài.</p><span class="text-action">Mở danh mục bài ${icon('arrow')}</span></a></div></section>`}
 function aboutPage() {
  return `<article class="about-page">
-  <header class="page-heading about-heading">
-   <div class="eyebrow">Chương trình giáo dục AI lớp 1–5</div>
-   <h1>Giới thiệu chương trình</h1>
+  <header class="about-hero">
+   <div class="about-hero-copy"><div class="about-kicker"><span></span> GIÁO DỤC AI · LỚP 1–5</div>
+   <h1>Làm chủ công nghệ.<br><em>Kiến tạo tương lai.</em></h1>
+   <p>Một hành trình giáo dục AI xuyên suốt năm năm tiểu học — bắt đầu từ sự tò mò, phát triển tư duy và giữ quyền quyết định ở con người.</p>
+   <a class="button primary" href="#chuong-trinh/1">Khám phá chương trình ${icon('arrow')}</a>
+   <div class="about-hero-note">Dành cho ban giám hiệu & tổ chuyên môn</div></div>
+   <div class="learning-map" aria-label="Con người là trung tâm, kết nối dữ liệu, tư duy và sáng tạo">
+    <div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div>
+    <div class="map-core">${icon('book')}<strong>CON NGƯỜI</strong><span>Làm chủ AI</span></div>
+    <div class="map-node node-data">${icon('layers')}<span>Dữ liệu</span></div>
+    <div class="map-node node-think">${icon('target')}<span>Tư duy</span></div>
+    <div class="map-node node-create">${icon('box')}<span>Sáng tạo</span></div>
+    <span class="map-caption">CÔNG NGHỆ MỞ KHẢ NĂNG · CON NGƯỜI CHỌN HƯỚNG ĐI</span>
+   </div>
   </header>
+  <div class="about-metrics"><div><strong>05</strong><span>Khối lớp liên thông</span></div><div><strong>180</strong><span>Bài học theo lứa tuổi</span></div><div><strong>04</strong><span>Mạch nội dung</span></div><div><strong>36</strong><span>Tiết / lớp / năm<br>Phương án đầy đủ</span></div></div>
+  <nav class="about-roadmap" aria-label="Khám phá chương trình theo lớp"><div><span class="section-index">LỘ TRÌNH HỌC TẬP</span><h2>Năm năm. Một hành trình lớn lên cùng AI.</h2></div><div class="roadmap-steps">${[1,2,3,4,5].map(n=>`<a href="#chuong-trinh/${n}"><span>0${n}</span><strong>Lớp ${n}</strong><small>36 bài học ${icon('arrow')}</small></a>`).join('')}</div></nav>
   <section class="about-section" aria-labelledby="about-journey">
-   <h2 id="about-journey">Một lộ trình giáo dục AI xuyên suốt năm năm tiểu học</h2>
+   <div class="section-index">01 / TẦM NHÌN & NỘI DUNG</div><h2 id="about-journey">Một lộ trình giáo dục AI xuyên suốt năm năm tiểu học</h2>
    <p><strong>Năng lực quan trọng trong thời đại AI là biết giữ quyền quyết định khi làm việc với công nghệ.</strong> Chương trình giáo dục Trí tuệ nhân tạo lớp 1–5 giúp học sinh hình thành năng lực ấy từ những năm đầu đi học. Các em tìm hiểu AI có thể giúp việc gì, vì sao kết quả có thể sai, khi nào cần kiểm tra và quyết định nào thuộc về con người. Ở lớp 3, học sinh thử cách làm của mình trước khi xin gợi ý, rồi giải thích phần nào của gợi ý có ích. Đến lớp 5, các em có thể dùng bảng kết quả để giải thích máy đã nhận diện tốt hơn ở đâu sau khi bổ sung ảnh mẫu.</p>
    <p><strong>Chương trình gồm 180 bài được phân phối qua năm khối lớp, với độ khó tăng dần theo lứa tuổi.</strong> Học sinh đầu cấp bắt đầu bằng tranh, thẻ, mô hình giấy và những tình huống gần gũi. Học sinh cuối cấp có thể so sánh dữ liệu, thử nghiệm, đánh giá kết quả và đề xuất giải pháp cho một vấn đề trong trường. Lộ trình bám Quyết định 2422/QĐ-BGDĐT và tham chiếu tiến trình phát triển từ hiểu đến vận dụng và sáng tạo của UNESCO. <a href="https://ththanham.hanoi.edu.vn/bo-gddt/quyet-dinh-ban-hanh-khung-noi-dung-giao-duc-tri-tue-nhan-tao-cho-hoc-sinh-pho-t/vbct/2337/1105017" target="_blank" rel="noopener noreferrer">Quyết định 2422/QĐ-BGDĐT</a> · <a href="https://www.unesco.org/en/articles/ai-competency-framework-students?hub=66961" target="_blank" rel="noopener noreferrer">Khung năng lực AI của UNESCO</a></p>
    <p><strong>Bốn mạch nội dung giúp học sinh hiểu cả cách AI hoạt động và cách công nghệ ảnh hưởng đến con người.</strong></p>
    <ul class="about-strands">
-    <li><strong>Tư duy lấy con người làm trung tâm.</strong> Học sinh tự xác định mục đích và cân nhắc việc nào có thể nhờ AI hỗ trợ.</li>
-    <li><strong>Đạo đức AI.</strong> Học sinh tập bảo vệ thông tin cá nhân, nhận ra tình huống thiếu công bằng và tìm người hỗ trợ khi cần.</li>
-    <li><strong>Các kĩ thuật và ứng dụng AI.</strong> Học sinh khám phá vai trò của dữ liệu, quan sát kết quả và tìm hiểu vì sao máy có thể đoán nhầm.</li>
-    <li><strong>Thiết kế hệ thống AI.</strong> Học sinh xác định một nhu cầu, đề xuất ý tưởng và xem xét giải pháp từ góc nhìn người sử dụng.</li>
+    <li><span class="strand-letter" aria-hidden="true">A</span><strong>Tư duy lấy con người làm trung tâm.</strong> Học sinh tự xác định mục đích và cân nhắc việc nào có thể nhờ AI hỗ trợ.</li>
+    <li><span class="strand-letter" aria-hidden="true">B</span><strong>Đạo đức AI.</strong> Học sinh tập bảo vệ thông tin cá nhân, nhận ra tình huống thiếu công bằng và tìm người hỗ trợ khi cần.</li>
+    <li><span class="strand-letter" aria-hidden="true">C</span><strong>Các kĩ thuật và ứng dụng AI.</strong> Học sinh khám phá vai trò của dữ liệu, quan sát kết quả và tìm hiểu vì sao máy có thể đoán nhầm.</li>
+    <li><span class="strand-letter" aria-hidden="true">D</span><strong>Thiết kế hệ thống AI.</strong> Học sinh xác định một nhu cầu, đề xuất ý tưởng và xem xét giải pháp từ góc nhìn người sử dụng.</li>
    </ul>
   </section>
   <section class="about-section" aria-labelledby="about-teaching">
-   <h2 id="about-teaching">Từ khung chương trình đến từng tiết học</h2>
+   <div class="section-index">02 / TRIỂN KHAI TẠI NHÀ TRƯỜNG</div><h2 id="about-teaching">Từ khung chương trình đến từng tiết học</h2>
    <p><strong>Mỗi khối lớp có 12 tiết cốt lõi dành cho mọi học sinh và 24 tiết mở rộng trong phương án đầy đủ của chương trình.</strong> Phần mở rộng tạo thêm thời gian để triển khai các yêu cầu cần đạt mở rộng, luyện kỹ năng, thử nghiệm và thực hiện dự án nhỏ. Bản phân phối nêu nội dung trọng tâm, kỹ năng tích hợp, thiết bị, học liệu và mã yêu cầu cần đạt liên quan. Hiệu trưởng có thể dùng thông tin này để trao đổi với tổ chuyên môn về thời lượng, điều kiện tổ chức và phạm vi mở rộng phù hợp. <a href="https://ththanham.hanoi.edu.vn/bo-gddt/cong-van-ve-viec-huong-dan-trien-khai-thuc-hien-noi-dung-giao-duc-tri-tue-nhan/vbct/2337/1105019" target="_blank" rel="noopener noreferrer">Công văn 5588/BGDĐT-GDPT</a></p>
    <p><strong>Tiến bộ của học sinh được thể hiện qua lời giải thích, lựa chọn và sản phẩm.</strong> Một em lớp 1 có thể kể ai đã làm cho mô hình robot đổi nét mặt. Một nhóm lớp 4 có thể giải thích bản phác của mình phục vụ ai. Một nhóm lớp 5 có thể chỉ vào bảng ghi và nêu trường hợp máy vẫn nhận nhầm. Các hoạt động dùng tranh, thẻ và mô hình giấy được kết hợp với trình diễn hoặc thực hành có thiết bị theo yêu cầu từng bài.</p>
    <p><strong>Mời ban giám hiệu và tổ chuyên môn xem bản phân phối cùng một bài minh họa theo khối lớp dự kiến.</strong> Qua một tiết cụ thể, nhà trường có thể xem học sinh học gì, giáo viên hướng dẫn ra sao và cần chuẩn bị những nguồn lực nào.</p>
