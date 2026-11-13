@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const forbidden = /C:\\Users\\|C:\/Users\/|AGENTS\.md|Antigravity|Human Lock|QA\/QC|sha256|Tệp Markdown|Cần đối chiếu/;
-const expected = ['app.js', 'curriculum.json', 'favicon.svg', 'fonts/NotoSans.ttf', 'fonts/OFL.txt', 'index.html', 'styles.css'];
+const expected = ['app.js', 'curriculum.json', 'favicon.svg', 'fonts/Newsreader-OFL.txt','fonts/Newsreader.ttf','fonts/NotoSans.ttf', 'fonts/OFL.txt', 'index.html', 'styles.css'];
 async function files(dir, prefix = '') {
   const result = [];
   for (const entry of await readdir(dir, {withFileTypes: true})) {
@@ -57,7 +57,7 @@ export async function verify(root, built = true) {
       assert((await readFile(source)).equals(await readFile(path.join(dist, name))), `Output mismatch: ${name}`);
     }
   }
-  console.log('PASS: 180 bài / 5 lớp, 46 kỹ năng, 123 YCCĐ; chỉ xuất 7 tệp website.');
+  console.log(`PASS: 180 bài / 5 lớp, 46 kỹ năng, 123 YCCĐ; chỉ xuất ${expected.length} tệp website.`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await verify(fileURLToPath(new URL('../', import.meta.url)));
