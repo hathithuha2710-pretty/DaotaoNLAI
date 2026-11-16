@@ -234,15 +234,15 @@ html[data-theme="dark"] {
 }
 /* The introduction banner sets the visual language for every section. */
 html[data-theme="light"] {
-  --banner-fill: linear-gradient(120deg, #fbf8ff, #eee9ff 54%, #deebff);
-  --banner-edge: #bdb3df;
+  --banner-fill: linear-gradient(120deg, #faf9fd, #f2effa 54%, #e8effa);
+  --banner-edge: #d4cfe1;
   --banner-title: #241a41;
   --banner-accent: #603a9b;
   --banner-copy: #514966;
 }
 html[data-theme="dark"] {
-  --banner-fill: linear-gradient(120deg, #1d1731, #282044 54%, #202c54);
-  --banner-edge: #6250a8;
+  --banner-fill: linear-gradient(120deg, #181827, #252037 54%, #1e2a42);
+  --banner-edge: #514b69;
   --banner-title: #fff7ff;
   --banner-accent: #c7aaff;
   --banner-copy: #ded8ee;
@@ -281,4 +281,38 @@ html[data-theme] :is(.home-hero, .about-hero) .button.primary:hover { background
 .about-page > .lesson-excerpt { margin: 28px 0; }
 @media print {
   html[data-theme] :is(.about-hero, .home-hero, .page-heading, .detail-heading) { background: white; border: none; }
+}
+
+@media screen {
+  html[data-theme="light"] {
+    --action-fill: #5940a4;
+    --action-hover: #49328e;
+    --action-ink: #fff;
+    --diagram-ink: #29223f;
+    --quiet-ink: #615d70;
+    --selected-ink: #fff;
+  }
+  html[data-theme="dark"] {
+    --action-fill: #bca9ee;
+    --action-hover: #cebef6;
+    --action-ink: #241a39;
+    --diagram-ink: #100d1c;
+    --quiet-ink: #c0bbce;
+    --selected-ink: #f1edff;
+  }
+  html[data-theme] {
+    & :is(.home-hero, .about-hero, .about-actions) .button.primary {
+      color: var(--action-ink);
+      background: var(--action-fill);
+      border-color: var(--action-fill);
+      box-shadow: none;
+    }
+    & :is(.home-hero, .about-hero, .about-actions) .button.primary:hover {
+      background: var(--action-hover);
+    }
+    & .about-kicker > span { background: var(--banner-accent); box-shadow: none; }
+    & .map-core { color: var(--diagram-ink); }
+    & :is(.map-caption, .about-hero-note, .breadcrumb a, .lesson-meta, .skill-top, .outcome-meta) { color: var(--quiet-ink); }
+    & .grade-tab.active small { color: var(--selected-ink); }
+  }
 }
