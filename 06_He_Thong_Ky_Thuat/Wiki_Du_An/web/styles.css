@@ -109,3 +109,26 @@ html[data-theme="light"] .about-section p { font-size: clamp(16px,1.3vw,19px); }
   }
 }
 @media print { .theme-toggle {display:none;} }
+html[data-theme="light"] .sidebar {
+  --accent: #6241bf;
+  --divider: #dfdaed;
+  background: #fdfcff;
+  border-color: var(--divider);
+
+  & .brand { color: #281e41; }
+  & .brand-mark, & .nav-dot, & .live-dot { background: var(--accent); }
+  & :is(.brand small, .nav-label, .class-link small, .sidebar-bottom p) { color: #68617b; }
+  & :is(.nav-link, .class-link, .sidebar-bottom, .close-nav) { color: #4d465e; }
+  & .sidebar-bottom { border-color: var(--divider); }
+  & .class-dot { background: #f5f2fd; color: #563891; border-color: var(--divider); }
+
+  & :is(.nav-link, .class-link):hover { background: #f2edfc; color: #4f308d; }
+  & :is(.nav-link, .class-link).active {
+    background: #e9dffb;
+    color: #44267d;
+    box-shadow: inset 3px 0 var(--accent);
+    font-weight: 650;
+  }
+  & .class-link.active .class-dot { color: white; background: var(--accent); border-color: var(--accent); }
+  & :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
