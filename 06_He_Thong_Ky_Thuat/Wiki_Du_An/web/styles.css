@@ -188,3 +188,19 @@ html[data-theme="dark"] .about-page {
   .program-intro .program-audience {font-size: 13px;}
   .program-grades div {column-gap: 16px;}
 }
+@media screen {
+  html[data-theme="light"] .about-page {
+    & .about-section, & .about-strands, & .about-strands li:nth-child(n) { border-color: var(--editor-rule); }
+    & .about-section h2, & .about-section strong { color: var(--editor-ink); }
+    & .about-section p, & .about-strands li { color: var(--editor-body); }
+    & .about-section p a { color: var(--editor-accent); }
+    & .strand-letter, & .about-actions { background: #f1ebf9; color: var(--editor-accent); }
+    & .about-actions, & .about-actions .button { border-color: var(--editor-rule); }
+    & .about-actions .button { background: white; color: var(--editor-accent); }
+    & .about-actions .primary { background: var(--editor-accent); border-color: var(--editor-accent); color: white; }
+    & .about-actions .button:hover { box-shadow: 0 3px 10px #52357830; }
+    & a:focus-visible { outline-color: var(--editor-accent); }
+  }
+  html[data-theme="light"] .about-page + footer { color: #665d73; border-color: #cec5db; }
+  html[data-theme="light"] .about-page + footer a:hover { color: #633d96; }
+}
