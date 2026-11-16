@@ -44,6 +44,7 @@ body:has(.about-page) main{max-width:1600px;padding:28px 36px 40px}
 @media print{.about-hero{background:white;color:#123;padding:0;display:block;border:0;min-height:0}.about-hero h1,.about-hero h1 em,.about-hero-copy>p{color:#123}.learning-map,.about-roadmap,.about-hero .button,.about-hero-note{display:none}.about-metrics{padding:20px 0}.about-section{padding:20px 0}.about-strands li{border:0!important}}
 @font-face{font-family:Newsreader;src:url('fonts/Newsreader.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
 /* Midnight / violet / electric blue */
+html[data-theme="dark"] {
 body:has(.about-page){background:#090b18;color:#e9e9f7;--line:#30334f;--green:#7158ee;--ink:#f6f1ff;--muted:#bbc1da}
 body:has(.about-page) .sidebar{background:#101122;border-color:#2b2c48}
 body:has(.about-page) .brand strong{color:#f5efff}body:has(.about-page) .brand small,body:has(.about-page) .nav-label,body:has(.about-page) .sidebar-bottom{color:#b9bad4}
@@ -56,6 +57,55 @@ body:has(.about-page) .topbar{background:#0d1020;border-color:#2b2d47}body:has(.
 @media(min-width:1500px){.about-hero h1{font-size:76px}.about-section p{font-size:19px}}
 @media(max-width:1150px){.about-hero{grid-template-columns:1fr;padding:40px}.about-hero h1{font-size:62px;max-width:700px}.about-hero-copy>p{max-width:680px}.learning-map{width:350px;max-width:100%;margin:32px auto 10px;transform:none}.about-metrics span{font-size:12px}.roadmap-steps strong{font-size:26px}.roadmap-steps small{font-size:10px}}
 @media(max-width:760px){.about-hero{padding:34px 24px;border-radius:8px;min-height:0}.about-hero h1{font-size:46px;line-height:1.1;letter-spacing:-.7px}.about-hero-copy>p{font-size:16px}.about-kicker{font-size:10px}.about-hero-note{font-size:11px}.map-caption{font-size:8px}.map-node{font-size:12px}.about-metrics strong{font-size:50px}.about-metrics span{font-size:12px}.about-metrics>div{gap:5px}.about-roadmap h2{font-size:32px}.roadmap-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.roadmap-steps>a{padding:20px;text-align:left}.roadmap-steps>a:last-child{grid-column:1/-1}.roadmap-steps strong{font-size:28px}.roadmap-steps small{font-size:12px;justify-content:space-between}.roadmap-steps svg{display:block}.about-section h2{font-size:35px}.about-section p{font-size:17px}.about-strands strong{font-size:26px}.about-strands li{font-size:16px}.about-actions{padding:22px}.section-index{font-size:10px}.about-actions .button{font-size:14px}}
+}
 @media print{body:has(.about-page){background:white;color:#111}.about-page,.about-section p,.about-section p>strong,.about-section h2,.about-strands strong,.about-strands li,.about-metrics strong,.about-metrics span{color:#111}.about-hero{background:white;box-shadow:none}.about-hero h1,.about-hero h1 em,.about-hero-copy>p{color:#111}.about-strands{background:white}}
 .about-hero-copy{min-width:0}.about-hero-copy>p{overflow-wrap:break-word}
 @media(max-width:1150px){.about-hero{grid-template-columns:minmax(0,1fr)}}
+.theme-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #aea0cc;
+  border-radius: 9px;
+  background: #f6f2ff;
+  color: #47297c;
+  font: 600 14px NotoSansWiki, sans-serif;
+}
+.theme-toggle:focus-visible { outline: 3px solid #9380ff; outline-offset: 2px; }
+.about-page :is(h1,h2,.roadmap-steps strong,.about-metrics strong,.about-strands strong) { font-family: Newsreader, Georgia, serif; }
+html[data-theme="light"] .about-hero {
+  background: linear-gradient(120deg,#fbf8ff,#eee9ff 54%,#deebff);
+  border-color: #bdb3df;
+}
+html[data-theme="light"] .about-hero h1 { color: #241a41; font-size: clamp(38px,4vw,66px); }
+html[data-theme="light"] .about-hero h1 em { color: #603a9b; }
+html[data-theme="light"] .about-hero :is(p,.about-hero-note,.map-caption,.about-kicker) { color: #514966; }
+html[data-theme="light"] .about-hero .button { color: white; background: #633ec2; }
+html[data-theme="light"] .map-core { background: linear-gradient(145deg,#cab9ff,#9dbaff); color: #271e49; }
+html[data-theme="light"] .map-node { background: #fff; border-color: #bcb0df; color: #42305d; }
+html[data-theme="light"] .map-node svg { color: #6350a2; }
+html[data-theme="light"] .map-orbit { border-color: #978abb; }
+html[data-theme="light"] .about-section p { font-size: clamp(16px,1.3vw,19px); }
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f2eefb;
+    --green: #a9a0ff;
+    --line: #393953;
+    --muted: #b9bbd0;
+    background: #090b18;
+    & body { background: #090b18; color: #dedff1; }
+    & :is(.sidebar,.topbar,.search-dialog,.search-field,.content-panel,.lesson-card,.skill-card,.grade-card,.intro-grid>a,.outcome-card,.grade-tab,.empty,.list-search,.filter-select,.open-search,.button,.theme-toggle) {
+      background: #17182c; color: #e6e5f7; border-color: #393953;
+    }
+    & :is(.home-hero,.hero-orbit,.grade-tab.active,.nav-link.active,.class-link.active,.button.primary,.search-hit:hover,.nav-link:hover,.class-link:hover,.theme-toggle:hover) {
+      background: #352956; color: #f6f1ff; border-color: #685292;
+    }
+    & :is(.brand strong,.breadcrumb strong,.home-hero h1,.lesson-title h3,.skill-card h3,.detail-heading h1,.content-panel h2,.search-hit strong) {color: #f4efff;}
+    & :is(.class-dot,.grade-number,.lesson-number,.intro-icon,.skill-chip,.lesson-code,.code-chip,.level-label,.brand-mark,.open-search kbd) {background: #302a4a; color: #d5c8ff; border-color: #49415c;}
+    & :is(.nav-link,.class-link,.breadcrumb,.brand small,.class-link small,.lesson-focus,.home-hero p,.grade-card p,.intro-grid p,.skill-card p,.outcome-card p,.content-panel p,.focus-full,.content-panel dd,.home-stats span,.section-title p,.page-heading p,.detail-heading>p,.activity-list,.search-hit p,.related-list strong,.search-field input,.list-search input,.text-action,.skill-chip b,.class-link small) {color: #c8c8de;}
+    & :is(.search-field input,.filter-select select,.list-search input) {background: #17182c; color: #f0edf9;}
+    & :is(.lesson-bottom,.related-list>a,.linked-skills>a,.search-field,footer) {border-color: #393953;}
+  }
+}
+@media print { .theme-toggle {display:none;} }

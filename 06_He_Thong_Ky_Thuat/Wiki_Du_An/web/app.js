@@ -29,7 +29,7 @@ function sidebar(r){
 function shell(r,body){
  const title={home:'Tổng quan',about:'Giới thiệu chương trình',lessons:'Bài học theo khối',lesson:'Chi tiết bài học',skills:'Kỹ năng AI',skill:'Chi tiết kỹ năng',yccd:'Yêu cầu cần đạt',outcome:'Chi tiết YCCĐ'}[r.type]||'Tổng quan';
  document.title=title+' · Giáo dục AI Tiểu học';
- return `${sidebar(r)}<div class="shell"><header class="topbar"><button class="open-nav" aria-label="Mở điều hướng" aria-expanded="false">${icon('menu')}</button><div class="breadcrumb"><a href="#home">Giáo dục AI</a><span>/</span><strong>${title}</strong></div><button class="open-search">${icon('search')}<span>Tìm bài học, kỹ năng, YCCĐ</span><kbd>Ctrl K</kbd></button></header><main id="main" tabindex="-1">${body}<footer><span>Giáo dục AI Tiểu học</span><a href="#gioi-thieu">Giới thiệu</a><a href="#chuong-trinh/${grade}">Bài học</a><a href="#ky-nang">Kỹ năng</a><a href="#yccd/${grade}">Yêu cầu cần đạt</a></footer></main></div>`;
+ return `${sidebar(r)}<div class="shell"><header class="topbar"><button class="open-nav" aria-label="Mở điều hướng" aria-expanded="false">${icon('menu')}</button><div class="breadcrumb"><a href="#home">Giáo dục AI</a><span>/</span><strong>${title}</strong></div><button class="open-search">${icon('search')}<span>Tìm bài học, kỹ năng, YCCĐ</span><kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button"></button></header><main id="main" tabindex="-1">${body}<footer><span>Giáo dục AI Tiểu học</span><a href="#gioi-thieu">Giới thiệu</a><a href="#chuong-trinh/${grade}">Bài học</a><a href="#ky-nang">Kỹ năng</a><a href="#yccd/${grade}">Yêu cầu cần đạt</a></footer></main></div>`;
 }
 function home(){return `<section class="home-hero"><div class="eyebrow">Khám phá · Học tập · Vận dụng</div><h1>Giáo dục AI<br>cho học sinh Tiểu học</h1><p>Tra cứu bài học theo từng khối lớp, khám phá các kỹ năng AI và kết nối với Yêu cầu cần đạt của chương trình.</p><div class="hero-actions"><a class="button primary" href="#chuong-trinh/1">Khám phá bài học ${icon('arrow')}</a><a class="button" href="#gioi-thieu">Giới thiệu chương trình ${icon('arrow')}</a></div><div class="hero-orbit" aria-hidden="true"><span>AI</span>${icon('book')}</div></section><div class="home-stats"><div><strong>5</strong><span>Khối lớp</span></div><div><strong>180</strong><span>Bài học</span></div><div><strong>46</strong><span>Kỹ năng AI</span></div><div><strong>123</strong><span>Yêu cầu cần đạt</span></div></div><section class="home-section"><div class="section-title"><div><h2>Bắt đầu từ khối lớp</h2><p>Mỗi khối gồm 36 bài học với nội dung và kỹ năng tương ứng.</p></div></div><div class="grade-grid">${data.grades.map(g=>`<a class="grade-card" href="#chuong-trinh/${g.id}"><span class="grade-number">${g.id}</span><h3>Lớp ${g.id}</h3><p>36 bài học</p><span class="grade-arrow">${icon('arrow')}</span></a>`).join('')}</div></section><section class="home-section"><div class="section-title"><div><h2>Kết nối nội dung chương trình</h2><p>Từ yêu cầu cần đạt đến kỹ năng và bài học cụ thể.</p></div></div><div class="intro-grid"><a href="#yccd/1"><span class="intro-icon">${icon('target')}</span><h3>Yêu cầu cần đạt</h3><p>Tra cứu theo lớp, mạch năng lực và chủ đề.</p><span class="text-action">Xem khung YCCĐ ${icon('arrow')}</span></a><a href="#ky-nang"><span class="intro-icon">${icon('layers')}</span><h3>Kỹ năng AI</h3><p>Khám phá 46 kỹ năng được tổ chức thành 6 nhóm.</p><span class="text-action">Xem các kỹ năng ${icon('arrow')}</span></a><a href="#chuong-trinh/1"><span class="intro-icon">${icon('book')}</span><h3>Bài học theo khối</h3><p>Mã bài, nội dung trọng tâm và học liệu của từng bài.</p><span class="text-action">Mở danh mục bài ${icon('arrow')}</span></a></div></section>`}
 function aboutPage() {
@@ -97,7 +97,24 @@ function outcomeDetail(code){const y=byYccd.get(code);if(!y)return empty();grade
 function render(keepScroll=false){const r=route();if(['lessons','yccd'].includes(r.type)&&/^[1-5]$/.test(r.id))grade=Number(r.id);let body=r.type==='about'?aboutPage():r.type==='lessons'?lessonsPage():r.type==='skills'?skillsPage():r.type==='yccd'?yccdPage():r.type==='lesson'?lessonDetail(r.id):r.type==='skill'?skillDetail(r.id):r.type==='outcome'?outcomeDetail(r.id):home();document.getElementById('app').innerHTML=shell(r,body);bind(r);if(!keepScroll)window.scrollTo(0,0)}
 function updateResults(r){document.getElementById('results').innerHTML=r.type==='lessons'?lessonsResults():r.type==='skills'?skillsResults():yccdResults();bindResets(r)}
 function bindResets(r){document.querySelectorAll('.reset-filter').forEach(b=>b.onclick=()=>{query='';group=0;strand='';render(true)})}
+function bindThemeToggle() {
+ const button = document.querySelector('.theme-toggle');
+ function updateLabel() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  button.textContent = dark ? '☀  Sáng' : '☾  Tối';
+  button.setAttribute('aria-label', dark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101122' : '#f7f5ff';
+ }
+ button.onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('wiki-theme', next); } catch {}
+  updateLabel();
+ };
+ updateLabel();
+}
 function bind(r){
+ bindThemeToggle();
  const toggle=open=>{document.getElementById('sidebar').classList.toggle('open',open);document.querySelector('.scrim').classList.toggle('open',open);document.querySelector('.open-nav').setAttribute('aria-expanded',String(open))};
  document.querySelector('.open-nav').onclick=()=>toggle(true);document.querySelector('.close-nav').onclick=()=>toggle(false);document.querySelector('.scrim').onclick=()=>toggle(false);document.querySelectorAll('.sidebar a').forEach(a=>a.onclick=()=>toggle(false));document.querySelector('.open-search').onclick=openSearch;
  const input=document.getElementById('list-query');if(input)input.oninput=()=>{query=input.value;updateResults(r)};
