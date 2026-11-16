@@ -31,15 +31,24 @@ function shell(r,body){
  document.title=title+' · Giáo dục AI Tiểu học';
  return `${sidebar(r)}<div class="shell"><header class="topbar"><button class="open-nav" aria-label="Mở điều hướng" aria-expanded="false">${icon('menu')}</button><div class="breadcrumb"><a href="#home">Giáo dục AI</a><span>/</span><strong>${title}</strong></div><button class="open-search">${icon('search')}<span>Tìm bài học, kỹ năng, YCCĐ</span><kbd>Ctrl K</kbd></button><button class="theme-toggle" type="button"></button></header><main id="main" tabindex="-1">${body}<footer><span>Giáo dục AI Tiểu học</span><a href="#gioi-thieu">Giới thiệu</a><a href="#chuong-trinh/${grade}">Bài học</a><a href="#ky-nang">Kỹ năng</a><a href="#yccd/${grade}">Yêu cầu cần đạt</a></footer></main></div>`;
 }
-function home(){return `<section class="home-hero"><h1>Giáo dục AI<br>cho học sinh Tiểu học</h1><p>Tra cứu bài học theo từng khối lớp, khám phá các kỹ năng AI và kết nối với Yêu cầu cần đạt của chương trình.</p><div class="hero-actions"><a class="button primary" href="#chuong-trinh/1">Khám phá bài học ${icon('arrow')}</a><a class="button" href="#gioi-thieu">Giới thiệu chương trình ${icon('arrow')}</a></div></section><div class="home-stats"><div><strong>5</strong><span>Khối lớp</span></div><div><strong>180</strong><span>Bài học</span></div><div><strong>46</strong><span>Kỹ năng AI</span></div><div><strong>123</strong><span>Yêu cầu cần đạt</span></div></div><section class="home-section"><div class="section-title"><div><h2>Bắt đầu từ khối lớp</h2><p>Mỗi khối gồm 36 bài học với nội dung và kỹ năng tương ứng.</p></div></div><div class="grade-grid">${data.grades.map(g=>`<a class="grade-card" href="#chuong-trinh/${g.id}"><span class="grade-number">${g.id}</span><h3>Lớp ${g.id}</h3><p>36 bài học</p><span class="grade-arrow">${icon('arrow')}</span></a>`).join('')}</div></section><section class="home-section"><div class="section-title"><div><h2>Kết nối nội dung chương trình</h2><p>Từ yêu cầu cần đạt đến kỹ năng và bài học cụ thể.</p></div></div><div class="intro-grid"><a href="#yccd/1"><span class="intro-icon">${icon('target')}</span><h3>Yêu cầu cần đạt</h3><p>Tra cứu theo lớp, mạch năng lực và chủ đề.</p><span class="text-action">Xem khung YCCĐ ${icon('arrow')}</span></a><a href="#ky-nang"><span class="intro-icon">${icon('layers')}</span><h3>Kỹ năng AI</h3><p>Khám phá 46 kỹ năng được tổ chức thành 6 nhóm.</p><span class="text-action">Xem các kỹ năng ${icon('arrow')}</span></a><a href="#chuong-trinh/1"><span class="intro-icon">${icon('book')}</span><h3>Bài học theo khối</h3><p>Mã bài, nội dung trọng tâm và học liệu của từng bài.</p><span class="text-action">Mở danh mục bài ${icon('arrow')}</span></a></div></section>`}
+function home(){return `<section class="home-hero"><div class="eyebrow">Thư viện chương trình · Lớp 1–5</div><h1>Giáo dục AI<br><em>cho học sinh Tiểu học</em></h1><p>Tra cứu bài học theo từng khối lớp, khám phá các kỹ năng AI và kết nối với Yêu cầu cần đạt của chương trình.</p><div class="hero-actions"><a class="button primary" href="#chuong-trinh/1">Khám phá bài học ${icon('arrow')}</a><a class="button" href="#gioi-thieu">Giới thiệu chương trình ${icon('arrow')}</a></div></section><div class="home-stats"><div><strong>5</strong><span>Khối lớp</span></div><div><strong>180</strong><span>Bài học</span></div><div><strong>46</strong><span>Kỹ năng AI</span></div><div><strong>123</strong><span>Yêu cầu cần đạt</span></div></div><section class="home-section"><div class="section-title"><div><h2>Bắt đầu từ khối lớp</h2><p>Mỗi khối gồm 36 bài học với nội dung và kỹ năng tương ứng.</p></div></div><div class="grade-grid">${data.grades.map(g=>`<a class="grade-card" href="#chuong-trinh/${g.id}"><span class="grade-number">${g.id}</span><h3>Lớp ${g.id}</h3><p>36 bài học</p><span class="grade-arrow">${icon('arrow')}</span></a>`).join('')}</div></section><section class="home-section"><div class="section-title"><div><h2>Kết nối nội dung chương trình</h2><p>Từ yêu cầu cần đạt đến kỹ năng và bài học cụ thể.</p></div></div><div class="intro-grid"><a href="#yccd/1"><span class="intro-icon">${icon('target')}</span><h3>Yêu cầu cần đạt</h3><p>Tra cứu theo lớp, mạch năng lực và chủ đề.</p><span class="text-action">Xem khung YCCĐ ${icon('arrow')}</span></a><a href="#ky-nang"><span class="intro-icon">${icon('layers')}</span><h3>Kỹ năng AI</h3><p>Khám phá 46 kỹ năng được tổ chức thành 6 nhóm.</p><span class="text-action">Xem các kỹ năng ${icon('arrow')}</span></a><a href="#chuong-trinh/1"><span class="intro-icon">${icon('book')}</span><h3>Bài học theo khối</h3><p>Mã bài, nội dung trọng tâm và học liệu của từng bài.</p><span class="text-action">Mở danh mục bài ${icon('arrow')}</span></a></div></section>`}
 function aboutPage() {
  return `<article class="about-page">
-  <header class="program-opening">
-   <div class="program-intro">
-    <p class="program-audience">Dành cho nhà trường tiểu học</p>
-    <h1>Giáo dục trí tuệ nhân tạo từ lớp 1 đến lớp 5</h1>
-    <p>Từ những tấm thẻ ở lớp 1 đến thử nghiệm nhận diện hình ảnh ở lớp 5, học sinh tập đặt câu hỏi, kiểm tra kết quả và tự quyết định khi nào cần AI hỗ trợ.</p>
+  <header class="about-hero">
+   <div class="about-hero-copy"><div class="about-kicker"><span></span> GIÁO DỤC AI · LỚP 1–5</div>
+   <h1>Làm chủ công nghệ.<br><em>Kiến tạo tương lai.</em></h1>
+   <p>Một hành trình giáo dục AI xuyên suốt năm năm tiểu học — bắt đầu từ sự tò mò, phát triển tư duy và giữ quyền quyết định ở con người.</p>
+   <a class="button primary" href="#chuong-trinh/1">Khám phá chương trình ${icon('arrow')}</a>
+   <div class="about-hero-note">Dành cho ban giám hiệu & tổ chuyên môn</div></div>
+   <div class="learning-map" aria-label="Con người là trung tâm, kết nối dữ liệu, tư duy và sáng tạo">
+    <div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div>
+    <div class="map-core">${icon('book')}<strong>CON NGƯỜI</strong><span>Làm chủ AI</span></div>
+    <div class="map-node node-data">${icon('layers')}<span>Dữ liệu</span></div>
+    <div class="map-node node-think">${icon('target')}<span>Tư duy</span></div>
+    <div class="map-node node-create">${icon('box')}<span>Sáng tạo</span></div>
+    <span class="map-caption">CÔNG NGHỆ MỞ KHẢ NĂNG · CON NGƯỜI CHỌN HƯỚNG ĐI</span>
    </div>
+  </header>
    <aside class="lesson-excerpt" aria-labelledby="sample-title">
     <p class="excerpt-byline">Một tiết học lớp 5 <span>${esc(byLesson.get('5-24').code)}</span></p>
     <h2 id="sample-title">${esc(byLesson.get('5-24').name)}</h2>
@@ -47,7 +56,6 @@ function aboutPage() {
     <blockquote>Sau khi thêm ảnh mẫu, máy còn nhận nhầm trong trường hợp nào?</blockquote>
     <a href="#bai/5-24">Xem nội dung bài học ${icon('arrow')}</a>
    </aside>
-  </header>
   <nav class="program-grades" aria-label="Phân phối chương trình theo lớp">
    <h2>Phân phối chương trình</h2>
    <div>${data.grades.map(g=>`<a href="#chuong-trinh/${g.id}">Lớp ${g.id} ${icon('arrow')}</a>`).join('')}</div>
