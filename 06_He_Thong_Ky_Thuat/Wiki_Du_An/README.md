@@ -19,6 +19,8 @@ Mở http://127.0.0.1:8891/ trong trình duyệt. Python chỉ dùng để chạ
 
 ## Triển khai trên Vercel
 
+Bản online công khai: <https://daotao-nlai.vercel.app> (dự án Vercel `daotao-nlai`).
+
 Import repo `hathithuha2710-pretty/DaotaoNLAI` và chọn:
 
 | Thiết lập | Giá trị |
