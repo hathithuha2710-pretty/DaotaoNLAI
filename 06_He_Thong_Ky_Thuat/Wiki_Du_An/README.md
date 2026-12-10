@@ -55,6 +55,7 @@ npm run check
 ## Cấu trúc mã nguồn
 
 - `web/`: HTML, JavaScript, CSS, biểu tượng và phông chữ.
+- `web/fun.js`: hiệu ứng robot và AI (khởi động, robot chào, chữ gõ, tia sáng khi bấm, mắt nhìn theo, mạng nơ-ron, thẻ nảy, vạch quét, robot đổi biểu cảm khi tìm kiếm). Tự tắt khi máy bật chế độ giảm chuyển động.
 - `data/curriculum.json`: nội dung giáo dục dùng trên website.
 - `scripts/build.mjs`: đóng gói website vào `dist/`.
 - `scripts/verify.mjs`: kiểm tra số lượng, định danh, liên kết kỹ năng và các tệp được xuất bản.
