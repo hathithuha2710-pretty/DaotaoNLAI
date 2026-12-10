@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const forbidden = /C:\\Users\\|C:\/Users\/|AGENTS\.md|Antigravity|Human Lock|QA\/QC|sha256|Tệp Markdown|Cần đối chiếu/;
-const expected = ['app.js', 'curriculum.json', 'favicon.svg', 'fonts/Newsreader-OFL.txt','fonts/Newsreader.ttf','fonts/NotoSans.ttf', 'fonts/OFL.txt', 'fun.js', 'index.html', 'styles.css'];
+const expected = ['app.js', 'curriculum.json', 'favicon.svg', 'fonts/Mali-Bold.ttf','fonts/Mali-OFL.txt','fonts/Mali-SemiBold.ttf','fonts/Newsreader-OFL.txt','fonts/Newsreader.ttf','fonts/NotoSans.ttf', 'fonts/OFL.txt','fonts/Pacifico-OFL.txt','fonts/Pacifico.ttf', 'fun.js', 'index.html', 'styles.css'];
 async function files(dir, prefix = '') {
   const result = [];
   for (const entry of await readdir(dir, {withFileTypes: true})) {
