@@ -484,3 +484,18 @@ html[data-theme="dark"] #robot-boot{background:#0e2622;color:#e5f7ef}
   .lesson-card.scan::after{display:none}
 }
 @media print{.hero-bot,.neural,.mini-bot,.fx-layer{display:none!important}}
+/* Drifting background blobs */
+.bg-blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-blobs span{position:absolute;width:55vmax;height:55vmax;border-radius:50%;opacity:.55;will-change:transform;animation:blob-drift 26s ease-in-out infinite alternate}
+.bg-blobs span:nth-child(1){left:-15vmax;top:-20vmax;background:radial-gradient(circle,#9ff0cf 0,transparent 65%)}
+.bg-blobs span:nth-child(2){right:-18vmax;top:10vh;background:radial-gradient(circle,#ffe58a 0,transparent 65%);animation-duration:31s;animation-delay:-8s}
+.bg-blobs span:nth-child(3){left:20vw;bottom:-28vmax;background:radial-gradient(circle,#b9f5dc 0,transparent 65%);animation-duration:23s;animation-delay:-4s}
+.bg-blobs span:nth-child(4){right:15vw;bottom:-10vmax;width:38vmax;height:38vmax;background:radial-gradient(circle,#fff0b3 0,transparent 65%);animation-duration:35s;animation-delay:-15s}
+html[data-theme="dark"] .bg-blobs span{opacity:.22}
+html[data-theme="dark"] .bg-blobs span:nth-child(odd){background:radial-gradient(circle,#2fd39f 0,transparent 65%)}
+html[data-theme="dark"] .bg-blobs span:nth-child(even){background:radial-gradient(circle,#ffd23f 0,transparent 62%);opacity:.12}
+@keyframes blob-drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8vw,6vh) scale(1.12)}66%{transform:translate(-5vw,10vh) scale(.92)}100%{transform:translate(4vw,-6vh) scale(1.06)}}
+#app{position:relative;z-index:1}
+html[data-theme]:root:root main{background:transparent}
+@media(prefers-reduced-motion:reduce){.bg-blobs span{animation:none}}
+@media print{.bg-blobs{display:none}}

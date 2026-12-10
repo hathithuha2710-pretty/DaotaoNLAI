@@ -186,6 +186,13 @@
     start();
   }
 
+  // Nền: các đốm màu mint và vàng trôi chậm phía sau nội dung.
+  const blobs = document.createElement('div');
+  blobs.className = 'bg-blobs';
+  blobs.setAttribute('aria-hidden', 'true');
+  blobs.innerHTML = '<span></span><span></span><span></span><span></span>';
+  document.body.prepend(blobs);
+
   // B. Tia sáng, ngôi sao và bánh răng bung ra ở chỗ bấm.
   const fx = document.createElement('div');
   fx.className = 'fx-layer';
