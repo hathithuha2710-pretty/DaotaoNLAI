@@ -125,7 +125,7 @@
     function draw() {
       ctx.clearRect(0, 0, width, height);
       const dark = document.documentElement.dataset.theme === 'dark';
-      const base = dark ? '126,240,196' : '10,135,99', glow = dark ? '255,210,63' : '242,183,5';
+      const base = dark ? '255,210,63' : '160,115,0', glow = dark ? '126,240,196' : '20,170,120';
       const reach = 115, pull = 150;
       for (let a = 0; a < nodes.length; a++) {
         for (let b = a + 1; b < nodes.length; b++) {

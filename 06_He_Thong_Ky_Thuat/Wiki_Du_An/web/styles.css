@@ -510,3 +510,80 @@ html[data-theme]:root:root .about-hero h1{font-size:clamp(34px,3.6vw,56px)}
 html[data-theme]:root:root :is(.detail-heading h1,h2,h3,.brand strong,.home-stats strong,.about-metrics strong,.roadmap-steps strong,.about-strands strong,.lesson-number,.grade-number,.bot-bubble){font-family:Mali,NotoSansWiki,sans-serif;font-weight:700;letter-spacing:0}
 html[data-theme]:root:root .detail-heading h1{line-height:1.35}
 @media(max-width:760px){html[data-theme]:root:root .home-hero h1{font-size:30px;line-height:1.45}html[data-theme]:root:root :is(.page-heading,.program-intro) h1{font-size:27px}html[data-theme]:root:root .about-hero h1{font-size:32px}}
+/* Swap: sunshine yellow as the base tone, mint as the accent. Ombre background. */
+@media screen {
+  html[data-theme="light"]:root:root:root {
+    --green: #8a5f00;
+    --ink: #2e2a14;
+    --muted: #5f5a45;
+    --line: #f0e2a8;
+    --mint: #3ecf9e;
+    --mint-ink: #0d3b30;
+    --banner-fill: linear-gradient(120deg, #fff4c4 0%, #ffecb0 50%, #d8f6e9 100%);
+    --banner-edge: #efd77c;
+    --banner-title: #2e2a14;
+    --banner-accent: #8a5f00;
+    --banner-copy: #57502f;
+    --action-fill: var(--mint);
+    --action-hover: #2fbf8e;
+    --action-ink: var(--mint-ink);
+    --selected-ink: var(--mint-ink);
+    background: #fffbea;
+    & body { background: #fffbea; }
+    & .sidebar { --accent: #2fbf8e; background: #fffdf4; }
+    & .sidebar :is(.nav-link, .class-link).active { background: #fff0b3; color: #5c4300; box-shadow: inset 3px 0 var(--mint); }
+    & .sidebar .class-link.active .class-dot { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); }
+    & :is(.nav-dot, .live-dot) { background: var(--mint); }
+    & .brand-mark { background: linear-gradient(140deg, #ffd23f, #f2b705); color: #3b2e00; }
+    & :is(.button.primary, .grade-tab.active) { background: var(--mint); border-color: #2fbf8e; color: var(--mint-ink); }
+    & .button.primary:hover { background: #2fbf8e; }
+    & .grade-tab.active small { color: #0b5c45; }
+    & :is(.grade-number, .lesson-number, .intro-icon, .class-dot) { background: #fff1b8; color: #7a5600; }
+    & .grade-card:hover .grade-number { background: var(--mint); color: var(--mint-ink); }
+    & :is(.grade-card, .lesson-card, .skill-card, .intro-grid > a, .outcome-card):hover { border-color: #f2c94c; }
+    & :is(.lesson-code, .code-chip) { background: #d6f5e8; border-color: #9fe3c6; color: #0b5c45; }
+    & .skill-chip:hover { background: #fff0b3; border-color: #f2c94c; }
+    & .theme-toggle { background: #e3f8ef; border-color: #9fe3c6; color: #0b5c45; }
+    & :is(.home-stats strong, .text-action, .grade-arrow, .focus-label, .eyebrow) { color: #8a5f00; }
+    & .bg-blobs { background: linear-gradient(135deg, #fff6cc, #fffdf2 35%, #e3f9ef 65%, #fff1b8); }
+  }
+  html[data-theme="dark"]:root:root:root {
+    --green: #ffd23f;
+    --line: #4a3f1c;
+    --mint: #5fe0b0;
+    --banner-fill: radial-gradient(ellipse at 92% 15%, #5fe0b030, transparent 55%), linear-gradient(120deg, #3a300c, #2f2f12 55%, #14483b);
+    --banner-edge: #6b5a1c;
+    --banner-accent: #ffd23f;
+    --action-fill: var(--mint);
+    --action-hover: #8ff0cb;
+    --action-ink: #06211b;
+    background: #1a170c;
+    & body { background: #1a170c; }
+    & :is(.sidebar, .topbar, .search-dialog, .search-field, .content-panel, .lesson-card, .skill-card, .grade-card, .intro-grid > a, .outcome-card, .grade-tab, .empty, .list-search, .filter-select, .open-search, .button, .theme-toggle, .search-field input, .filter-select select, .list-search input) { background: #262010; border-color: #4a3f1c; }
+    & :is(.nav-link.active, .class-link.active, .nav-link:hover, .class-link:hover, .search-hit:hover) { background: #3a300f; border-color: #6b5a1c; }
+    & :is(.button.primary, .grade-tab.active) { background: var(--mint); border-color: var(--mint); color: #06211b; }
+    & .button.primary:hover { background: #8ff0cb; }
+    & .grade-tab.active small { color: #0b4a37; }
+    & :is(.nav-dot, .live-dot) { background: var(--mint); }
+    & .home-stats strong { color: #ffd23f; }
+    & .brand-mark { background: linear-gradient(140deg, #ffd23f, #e0a800); color: #2e2400; }
+    & :is(.grade-number, .lesson-number, .intro-icon, .class-dot) { background: #3a300f; color: #ffe27a; border-color: #6b5a1c; }
+    & .grade-card:hover .grade-number { background: var(--mint); color: #06211b; }
+    & :is(.lesson-code, .code-chip) { background: #12382e; border-color: #2f6e5c; color: #8ff0cb; }
+    & .bg-blobs { background: linear-gradient(135deg, #1d190b, #2a230c 35%, #10261f 65%, #1d190b); }
+  }
+}
+/* Ombre: one smooth yellow-to-mint wash that drifts slowly. */
+.bg-blobs { background-size: 300% 300% !important; animation: ombre-drift 30s ease-in-out infinite alternate; }
+.bg-blobs span { display: none; }
+@keyframes ombre-drift { 0% { background-position: 0% 0%; } 50% { background-position: 100% 60%; } 100% { background-position: 40% 100%; } }
+@media (prefers-reduced-motion: reduce) { .bg-blobs { animation: none; } }
+/* Robot follows the swap: yellow body, mint details. */
+.bot .bot-head { fill: #ffe066; }
+.bot .bot-body { fill: #ffd23f; }
+.bot :is(.bot-ear, .bot-hand, .bot-heart, .bot-bulb) { fill: #5fe0b0; }
+.bot .bot-mouth { stroke: #5fe0b0; }
+.bot .bot-mouth-happy { fill: #5fe0b0; }
+@keyframes bot-bulb { 50% { fill: #c8f7e4; } }
+.fx-mint { color: #f2b705; }
+.fx-sun { color: #21c393; }
